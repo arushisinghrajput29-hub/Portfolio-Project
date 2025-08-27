@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Arushi's Portfolio</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Global Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #0a192f;
+            color: #ccd6f6;
+            line-height: 1.6;
+            scroll-behavior: smooth;
+        }
+
+        a {
+            text-decoration: none;
+            color: #64ffda;
+            transition: color 0.3s;
+        }
+
+        a:hover {
+            color: #ccd6f6;
+        }
+
+        section {
+            padding: 80px 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        h1, h2 {
+            color: #64ffda;
+        }
+
+        /* Navigation Bar */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background-color: #0a192f;
+            padding: 15px 20px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
+            z-index: 1000;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+        }
+
+        nav ul li a {
+            font-size: 18px;
+            font-weight: bold;
+        }
+
+        @media (max-width: 768px) {
+            nav ul {
+                flex-direction: column;
+                gap: 15px;
+            }
+        }
+
+        /* Home Section */
+        #home {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            text-align: center;
+            animation: fadeIn 1s ease-in;
+        }
+
+        #home img {
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            margin-bottom: 20px;
+            object-fit: cover;
+            border: 3px solid #64ffda;
+        }
+
+        #home .headline {
+            font-size: 48px;
+            overflow: hidden;
+            border-right: 0.15em solid #64ffda;
+            white-space: nowrap;
+            margin: 0 auto;
+            letter-spacing: 0.15em;
+            animation: typing 3.5s steps(40, end), blink-caret 0.75s step-end infinite;
+        }
+
+        #home .tagline {
+            font-size: 24px;
+            margin-top: 10px;
+            opacity: 0;
+            animation: fadeIn 1s ease-in 3s forwards;
+        }
+
+        @keyframes typing {
+            from { width: 0 }
+            to { width: 100% }
+        }
+
+        @keyframes blink-caret {
+            from, to { border-color: transparent }
+            50% { border-color: #64ffda; }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        /* About Section */
+        #about {
+            background-color: #112240;
+        }
+
+        #about h2 {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .about-card {
+            background-color: #0a192f;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+            transform: translateY(50px);
+            opacity: 0;
+            transition: transform 0.5s, opacity 0.5s;
+        }
+
+        .about-card.visible {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        .download-btn {
+            display: block;
+            width: 200px;
+            margin: 20px auto;
+            padding: 10px;
+            background-color: #64ffda;
+            color: #0a192f;
+            text-align: center;
+            border-radius: 5px;
+            font-weight: bold;
+            transition: background-color 0.3s;
+        }
+
+        .download-btn:hover {
+            background-color: #ccd6f6;
+        }
+
+        /* Skills Section */
+        #skills {
+            text-align: center;
+        }
+
+        #skills h2 {
+            margin-bottom: 40px;
+        }
+
+        .skill {
+            margin: 20px 0;
+            text-align: left;
+            max-width: 600px;
+            margin: 20px auto;
+        }
+
+        .skill-name {
+            font-size: 18px;
+            margin-bottom: 5px;
+        }
+
+        .skill-bar {
+            background-color: #112240;
+            border-radius: 5px;
+            height: 20px;
+            overflow: hidden;
+        }
+
+        .skill-progress {
+            height: 100%;
+            background-color: #64ffda;
+            width: 0;
+            transition: width 1s ease-in-out;
+        }
+
+        .skill:hover .skill-progress {
+            animation: none; /* Already animated on load */
+        }
+
+        /* Projects Section */
+        #projects {
+            background-color: #112240;
+        }
+
+        #projects h2 {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+        }
+
+        .project-card {
+            background-color: #0a192f;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+            transition: transform 0.3s;
+            text-align: center;
+        }
+
+        .project-card:hover {
+            transform: scale(1.05);
+        }
+
+        .project-card img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 8px;
+            margin-bottom: 10px;
+        }
+
+        .project-card h3 {
+            margin: 10px 0;
+        }
+
+        .project-card p {
+            margin-bottom: 10px;
+        }
+
+        .tech-stack {
+            font-style: italic;
+            color: #8892b0;
+            margin-bottom: 10px;
+        }
+
+        .view-btn {
+            padding: 10px 20px;
+            background-color: #64ffda;
+            color: #0a192f;
+            border-radius: 5px;
+            font-weight: bold;
+            transition: background-color 0.3s;
+        }
+
+        .view-btn:hover {
+            background-color: #ccd6f6;
+        }
+
+        /* Contact Section */
+        #contact {
+            text-align: center;
+        }
+
+        #contact h2 {
+            margin-bottom: 40px;
+        }
+
+        form {
+            max-width: 600px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        input, textarea {
+            padding: 10px;
+            border: none;
+            border-radius: 5px;
+            background-color: #112240;
+            color: #ccd6f6;
+        }
+
+        button {
+            padding: 10px;
+            background-color: #64ffda;
+            color: #0a192f;
+            border: none;
+            border-radius: 5px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+
+        button:hover {
+            transform: scale(1.05);
+        }
+
+        .social-icons {
+            margin-top: 30px;
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+        }
+
+        .social-icons a {
+            font-size: 30px;
+            transition: transform 0.3s;
+        }
+
+        .social-icons a:hover {
+            transform: scale(1.2);
+        }
+
+        /* Responsive Adjustments */
+        @media (max-width: 768px) {
+            #home .headline {
+                font-size: 32px;
+            }
+
+            #home .tagline {
+                font-size: 18px;
+            }
+
+            section {
+                padding: 60px 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <ul>
+            <li><a href="#home">Home</a></li>
+            <li><a href="#about">About Me</a></li>
+            <li><a href="#skills">Skills</a></li>
+            <li><a href="#projects">Projects</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </nav>
+
+    <section id="home">
+        <img src="arushi.jpg" alt="Profile Photo">
+        <div class="headline">Hi, I'm Arushi Singh</div>
+        <div class="tagline">B.Tech 3rd Year CSE Student</div>
+    </section>
+
+    <section id="about">
+        <h2>About Me</h2>
+        <div class="about-card">
+            <h3>Education</h3>
+            <p>B.Tech in Computer Science Engineering (3rd Year)<br>North India Institute of Technology</p>
+        </div>
+        <div class="about-card">
+            <h3>Career Objective</h3>
+            <p>To leverage my skills in software development and contribute to innovative projects in a dynamic team environment.</p>
+        </div>
+        <div class="about-card">
+            <h3>Achievements</h3>
+            <ul>
+                <li>Winner of College Hackathon 2024</li>
+                <li>Dean's List for Academic Excellence</li>
+            </ul>
+        </div>
+        <div class="about-card">
+            <h3>Certifications</h3>
+            <ul>
+                <li>React Developer Certification</li>
+            </ul>
+        </div>
+        <a href="resume.pdf" class="download-btn">Download Resume</a> <!-- Replace # with actual resume link -->
+    </section>
+
+    <section id="skills">
+        <h2>Skills</h2>
+        <div class="skill">
+            <div class="skill-name">HTML</div>
+            <div class="skill-bar">
+                <div class="skill-progress" style="width: 90%;"></div>
+            </div>
+        </div>
+        <div class="skill">
+            <div class="skill-name">CSS</div>
+            <div class="skill-bar">
+                <div class="skill-progress" style="width: 85%;"></div>
+            </div>
+        </div>
+        <div class="skill">
+            <div class="skill-name">JavaScript</div>
+            <div class="skill-bar">
+                <div class="skill-progress" style="width: 80%;"></div>
+            </div>
+        </div>
+        <div class="skill">
+            <div class="skill-name">C++</div>
+            <div class="skill-bar">
+                <div class="skill-progress" style="width: 75%;"></div>
+            </div>
+        </div>
+        <div class="skill">
+            <div class="skill-name">Python</div>
+            <div class="skill-bar">
+                <div class="skill-progress" style="width: 80%;"></div>
+            </div>
+        </div>
+        <div class="skill">
+            <div class="skill-name">DBMS</div>
+            <div class="skill-bar">
+                <div class="skill-progress" style="width: 70%;"></div>
+            </div>
+        </div>
+    </section>
+
+    <section id="projects">
+        <h2>Projects</h2>
+        <div class="projects-grid">
+            <div class="project-card">
+                <img src="project1.jpg" alt="Appointment Booking Website">
+                <h3>Appointment Booking Website</h3>
+                <p>A web app for booking appointments with real-time availability.</p>
+                <div class="tech-stack">React, Node.js, MongoDB</div>
+                <a href="https://arushisinghrajput29-hub.github.io/Appointment-Booking-web/" class="view-btn">View Project</a> <!-- Replace # with actual link -->
+            </div>
+            <div class="project-card">
+                <img src="project3.jpg" alt="Portfolio Website">
+                <h3>Portfolio Website</h3>
+                <p>Personal portfolio showcasing skills and projects.</p>
+                <div class="tech-stack">HTML, CSS, JavaScript</div>
+                <a href="https://arushisinghrajput29-hub.github.io/ARUSHI-SINGH-PORTFOLIO/" class="view-btn">View Project</a>
+            </div>
+            <div class="project-card">
+                <img src="project2.jpg" alt="Restaurant Website">
+                <h3>Restaurant Website</h3>
+                <p>Interactive site with menu, reservations, and reviews.</p>
+                <div class="tech-stack">HTML, CSS, JavaScript</div>
+                <a href="#" class="view-btn">View Project</a>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact">
+        <h2>Contact Me</h2>
+        <form id="contact-form">
+            <input type="text" id="name" placeholder="Your Name" required>
+            <input type="email" id="email" placeholder="Your Email" required>
+            <textarea id="message" placeholder="Your Message" rows="5" required></textarea>
+            <button type="submit">Send Message</button>
+        </form>
+        <div class="social-icons">
+            <a href="https://github.com/arushisinghrajput29-hub" title="GitHub"><i class="fab fa-github"></i></a> <!-- Replace # with actual links -->
+            <a href="https://www.linkedin.com/in/arushi-singh-50b64731a" title="LinkedIn"><i class="fab fa-linkedin"></i></a>
+            <a href="🔗 https://twitter.com/keshanrajput299" title="Twitter"><i class="fab fa-twitter"></i></a>
+        </div>
+    </section>
+
+    <script>
+        // Animate about cards on scroll
+        const aboutCards = document.querySelectorAll('.about-card');
+        const observer = new IntersectionObserver(entries => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, { threshold: 0.1 });
+
+        aboutCards.forEach(card => observer.observe(card));
+
+        // Animate skill bars on load
+        window.addEventListener('load', () => {
+            document.querySelectorAll('.skill-progress').forEach(bar => {
+                bar.style.width = bar.getAttribute('style').split(':')[1].trim(); // Trigger animation
+            });
+        });
+
+        // Contact form validation
+        const form = document.getElementById('contact-form');
+        form.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const name = document.getElementById('name').value.trim();
+            const email = document.getElementById('email').value.trim();
+            const message = document.getElementById('message').value.trim();
+            if (name && email && message) {
+                alert('Message sent! (Simulation)');
+                form.reset();
+            } else {
+                alert('Please fill all fields.');
+            }
+        });
+    </script>
+</body>
+</html>
